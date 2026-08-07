@@ -6,7 +6,7 @@
 /*   By: aghommit <aghommit@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/05 19:47:03 by aghommit          #+#    #+#             */
-/*   Updated: 2026/08/06 18:14:28 by aghommit         ###   ########.fr       */
+/*   Updated: 2026/08/07 07:57:24 by aghommit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	count_letters(int size, char **strs)
 	return (count);
 }
 
-void	concatenate_str(int size, char **strs, char *sep, char *new_str)
+void	concatenate_str(int size, char **strs, char *sep, char *new_str, int count)
 {
 	int		i;
 	int		j;
@@ -50,9 +50,11 @@ void	concatenate_str(int size, char **strs, char *sep, char *new_str)
 			j++;
 			k++;
 		}
-		printf("%d\n" , )
-		new_str[k] = *sep;
-		k++;
+		if (k < count - 1)
+		{
+			new_str[k] = *sep;
+			k++;
+		}
 		i++;
 	}
 	new_str[k] = '\0';
@@ -72,14 +74,14 @@ char	*ft_strjoin(int size, char **strs, char *sep)
 	new_str = malloc(count * sizeof(char));
 	if (new_str == NULL)
 		return (NULL);
-	concatenate_str(size, strs, sep, new_str);
+	concatenate_str(size, strs, sep, new_str, count);
 	return (new_str);
 }
 int main()
 {
-	char *strs[] = {"hello", "to", "you","world",};
-	int size = 4;
-	char sep = '_';
+	char *strs[] = {"hello", "to", "you","world", ":)"};
+	int size = 5;
+	char sep = ' ';
 	char *result;
 
 	result = ft_strjoin(size, strs, &sep);
